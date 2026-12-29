@@ -4,6 +4,8 @@
 //
 // Props:
 //   order     - an order from the API (with its "items" list)
+//   canProcess- false for roles that may only look at orders (owner, manager):
+//               the next-step and cancel buttons are not shown
 //   busy      - true while this order's status is being saved
 //   onAdvance - called with (order, nextStatus) when the main button is pressed
 //   onCancel  - called with the order when the cancel button is pressed
@@ -17,7 +19,7 @@ import { NEXT_STEP, ORDER_STATUS, ORDER_TYPES, describeOrderPlace, isActiveOrder
 // How many dishes the card lists before "+ 2 more"
 const VISIBLE_LINES = 3;
 
-function OrderCard({ order, busy, onAdvance, onCancel, onView }) {
+function OrderCard({ order, busy, canProcess, onAdvance, onCancel, onView }) {
   const status = ORDER_STATUS[order.status];
   const nextStep = NEXT_STEP[order.status];
   const TypeIcon = ORDER_TYPES[order.order_type].icon;
@@ -71,7 +73,7 @@ function OrderCard({ order, busy, onAdvance, onCancel, onView }) {
             <Receipt size={16} />
           </button>
 
-          {isActiveOrder(order) && (
+          {canProcess && isActiveOrder(order) && (
             <>
               <button
                 type="button"

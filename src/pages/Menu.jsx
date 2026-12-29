@@ -4,7 +4,7 @@
 // The "sold" numbers and Bestseller tags come from the last 30 days of orders.
 
 import { useEffect, useState } from 'react';
-import { Layers, Plus, Search, SearchX, UtensilsCrossed, X } from 'lucide-react';
+import { History, Layers, Plus, Search, SearchX, UtensilsCrossed, X } from 'lucide-react';
 import {
   createFoodItem,
   deleteFoodItem,
@@ -25,6 +25,7 @@ import Message from '../components/Message';
 import EmptyState from '../components/EmptyState';
 import ErrorState from '../components/ErrorState';
 import SkeletonRows from '../components/SkeletonRows';
+import { useAuth } from '../auth/AuthContext';
 
 const availabilityOptions = [
   { value: '', label: 'All' },
@@ -37,6 +38,8 @@ const BESTSELLER_COUNT = 3;
 
 // navOptions: { search: 'naan' } from the top bar search, { openForm: true } to start with the Add form
 function Menu({ navOptions, onNavigate }) {
+  const { can } = useAuth();
+
   const [foodItems, setFoodItems] = useState([]);
   const [categories, setCategories] = useState([]);
   const [salesByDish, setSalesByDish] = useState(null); // { [food_item_id]: quantity }, null if unknown
@@ -217,6 +220,7 @@ function Menu({ navOptions, onNavigate }) {
           key={editingItem ? editingItem.id : 'new'}
           initialData={editingItem}
           categories={categories}
+          canEditPrice={can('menu.price')}
           onSubmit={handleSave}
           onCancel={closeForm}
         />
@@ -241,10 +245,18 @@ function Menu({ navOptions, onNavigate }) {
               : `Showing ${filteredItems.length} of ${foodItems.length} dishes`}
           </p>
         </div>
-        <button type="button" className="btn btn-primary" onClick={handleAddClick}>
-          <Plus size={18} aria-hidden="true" />
-          Add dish
-        </button>
+        <div className="section-head-actions">
+          {can('prices.history') && (
+            <button type="button" className="btn btn-secondary" onClick={() => onNavigate('prices')}>
+              <History size={17} aria-hidden="true" />
+              Price history
+            </button>
+          )}
+          <button type="button" className="btn btn-primary" onClick={handleAddClick}>
+            <Plus size={18} aria-hidden="true" />
+            Add dish
+          </button>
+        </div>
       </div>
 
       <div className="filter-bar">

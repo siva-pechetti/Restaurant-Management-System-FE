@@ -4,6 +4,7 @@
 // Props:
 //   initialData - the food item being edited, or null when adding a new one
 //   categories  - list of categories for the dropdown
+//   canEditPrice- false locks the price box (the server also refuses the change)
 //   onSubmit    - function called with the form data when it is valid
 //   onCancel    - function called when the user clicks Cancel or closes the dialog
 
@@ -30,7 +31,7 @@ function getInitialValues(item) {
   };
 }
 
-function FoodItemForm({ initialData, categories, onSubmit, onCancel }) {
+function FoodItemForm({ initialData, categories, canEditPrice = true, onSubmit, onCancel }) {
   const isEditing = Boolean(initialData);
 
   const [formData, setFormData] = useState(getInitialValues(initialData));
@@ -172,10 +173,15 @@ function FoodItemForm({ initialData, categories, onSubmit, onCancel }) {
                   value={formData.price}
                   onChange={handleChange}
                   placeholder="220.00"
+                  disabled={!canEditPrice}
                   {...fieldProps('price')}
                 />
               </div>
               {renderError('price')}
+              {!canEditPrice && <p className="field-help">Your role cannot change prices.</p>}
+              {canEditPrice && isEditing && (
+                <p className="field-help">A new price applies to new orders and is saved in the price history.</p>
+              )}
             </div>
 
             <div className="form-group form-group-wide">

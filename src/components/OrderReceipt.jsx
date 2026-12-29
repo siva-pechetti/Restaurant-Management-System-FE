@@ -18,7 +18,10 @@ function OrderReceipt({ order, onClose }) {
   return (
     <Modal
       title={`Order #${order.id}`}
-      description={`${formatDate(order.created_at)} at ${formatTime(order.created_at)}`}
+      description={
+        `${formatDate(order.created_at)} at ${formatTime(order.created_at)}` +
+        (order.created_by_name ? ` · taken by ${order.created_by_name}` : '')
+      }
       onClose={onClose}
       size="small"
     >

@@ -10,6 +10,9 @@
 //   onSetStatus  - called with (table, status)
 //   onEdit       - open the edit form
 //   onDelete     - ask to delete the table
+//   canOrder     - true if this role may take orders (shows "New order" / "Add order")
+//   canSetStatus - true if this role may reserve or free the table
+//   canManage    - true if this role may edit or delete tables
 
 import { Pencil, Trash2, Users } from 'lucide-react';
 import StatusPill from './StatusPill';
@@ -54,7 +57,7 @@ function TableShape({ seats }) {
   );
 }
 
-function TableTile({ table, busy, onNewOrder, onViewOrders, onSetStatus, onEdit, onDelete }) {
+function TableTile({ table, busy, canOrder, canSetStatus, canManage, onNewOrder, onViewOrders, onSetStatus, onEdit, onDelete }) {
   const status = TABLE_STATUS[table.status];
   const hasOrders = table.order_count > 0;
 
@@ -85,57 +88,72 @@ function TableTile({ table, busy, onNewOrder, onViewOrders, onSetStatus, onEdit,
       </p>
 
       <div className="table-tile-actions">
+        {/* Each button is shown only to the roles that may use it (the server checks again) */}
         {table.status === 'available' && (
           <>
-            <button type="button" className="btn btn-primary btn-small" onClick={() => onNewOrder(table)} disabled={busy}>
-              New order
-            </button>
-            <button type="button" className="btn btn-secondary btn-small" onClick={() => onSetStatus(table, 'reserved')} disabled={busy}>
-              Reserve
-            </button>
+            {canOrder && (
+              <button type="button" className="btn btn-primary btn-small" onClick={() => onNewOrder(table)} disabled={busy}>
+                New order
+              </button>
+            )}
+            {canSetStatus && (
+              <button type="button" className="btn btn-secondary btn-small" onClick={() => onSetStatus(table, 'reserved')} disabled={busy}>
+                Reserve
+              </button>
+            )}
           </>
         )}
         {table.status === 'reserved' && (
           <>
-            <button type="button" className="btn btn-primary btn-small" onClick={() => onNewOrder(table)} disabled={busy}>
-              Seat guests
-            </button>
-            <button type="button" className="btn btn-secondary btn-small" onClick={() => onSetStatus(table, 'available')} disabled={busy}>
-              Free table
-            </button>
-          </>
-        )}
-        {table.status === 'occupied' && (
-          <>
-            <button type="button" className="btn btn-primary btn-small" onClick={() => onNewOrder(table)} disabled={busy}>
-              Add order
-            </button>
-            {hasOrders ? (
-              <button type="button" className="btn btn-secondary btn-small" onClick={() => onViewOrders(table)}>
-                View orders
+            {canOrder && (
+              <button type="button" className="btn btn-primary btn-small" onClick={() => onNewOrder(table)} disabled={busy}>
+                Seat guests
               </button>
-            ) : (
+            )}
+            {canSetStatus && (
               <button type="button" className="btn btn-secondary btn-small" onClick={() => onSetStatus(table, 'available')} disabled={busy}>
                 Free table
               </button>
             )}
           </>
         )}
+        {table.status === 'occupied' && (
+          <>
+            {canOrder && (
+              <button type="button" className="btn btn-primary btn-small" onClick={() => onNewOrder(table)} disabled={busy}>
+                Add order
+              </button>
+            )}
+            {hasOrders ? (
+              <button type="button" className="btn btn-secondary btn-small" onClick={() => onViewOrders(table)}>
+                View orders
+              </button>
+            ) : (
+              canSetStatus && (
+                <button type="button" className="btn btn-secondary btn-small" onClick={() => onSetStatus(table, 'available')} disabled={busy}>
+                  Free table
+                </button>
+              )
+            )}
+          </>
+        )}
 
-        <div className="table-tile-tools">
-          <button type="button" className="icon-button" onClick={() => onEdit(table)} aria-label={`Edit table ${table.name}`} title="Edit">
-            <Pencil size={15} />
-          </button>
-          <button
-            type="button"
-            className="icon-button icon-button-danger"
-            onClick={() => onDelete(table)}
-            aria-label={`Delete table ${table.name}`}
-            title="Delete"
-          >
-            <Trash2 size={15} />
-          </button>
-        </div>
+        {canManage && (
+          <div className="table-tile-tools">
+            <button type="button" className="icon-button" onClick={() => onEdit(table)} aria-label={`Edit table ${table.name}`} title="Edit">
+              <Pencil size={15} />
+            </button>
+            <button
+              type="button"
+              className="icon-button icon-button-danger"
+              onClick={() => onDelete(table)}
+              aria-label={`Delete table ${table.name}`}
+              title="Delete"
+            >
+              <Trash2 size={15} />
+            </button>
+          </div>
+        )}
       </div>
     </article>
   );

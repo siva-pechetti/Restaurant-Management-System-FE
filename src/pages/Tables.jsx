@@ -23,8 +23,15 @@ import ErrorState from '../components/ErrorState';
 import SkeletonRows from '../components/SkeletonRows';
 import { pluralize } from '../utils/formatters';
 import { TABLE_STATUS } from '../utils/orders';
+import { useAuth } from '../auth/AuthContext';
 
 function Tables({ onNavigate }) {
+  // What this role may do on the floor plan
+  const { can } = useAuth();
+  const canManage = can('tables.manage'); // add, edit, delete tables
+  const canOrder = can('orders.create'); // start an order for a table
+  const canSetStatus = can('tables.status'); // reserve or free a table
+
   const [tables, setTables] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -159,10 +166,12 @@ function Tables({ onNavigate }) {
               : `${seatsInUse} of ${totalSeats} seats in use right now`}
           </p>
         </div>
-        <button type="button" className="btn btn-primary" onClick={handleAddClick}>
-          <Plus size={18} aria-hidden="true" />
-          Add table
-        </button>
+        {canManage && (
+          <button type="button" className="btn btn-primary" onClick={handleAddClick}>
+            <Plus size={18} aria-hidden="true" />
+            Add table
+          </button>
+        )}
       </div>
 
       {!loading && !loadError && tables.length > 0 && (
@@ -197,12 +206,18 @@ function Tables({ onNavigate }) {
           <EmptyState
             icon={Armchair}
             title="No tables yet"
-            text="Add your dining tables to take dine-in orders and see who is sitting where."
+            text={
+              canManage
+                ? 'Add your dining tables to take dine-in orders and see who is sitting where.'
+                : 'A manager needs to add the dining tables before they appear here.'
+            }
             action={
-              <button type="button" className="btn btn-primary" onClick={handleAddClick}>
-                <Plus size={18} aria-hidden="true" />
-                Add your first table
-              </button>
+              canManage ? (
+                <button type="button" className="btn btn-primary" onClick={handleAddClick}>
+                  <Plus size={18} aria-hidden="true" />
+                  Add your first table
+                </button>
+              ) : null
             }
           />
         </div>
@@ -228,6 +243,9 @@ function Tables({ onNavigate }) {
                     key={table.id}
                     table={table}
                     busy={busyId === table.id}
+                    canOrder={canOrder}
+                    canSetStatus={canSetStatus}
+                    canManage={canManage}
                     onNewOrder={(selected) => onNavigate('pos', { tableId: selected.id })}
                     onViewOrders={(selected) => onNavigate('orders', { status: 'active', search: selected.name })}
                     onSetStatus={handleSetStatus}

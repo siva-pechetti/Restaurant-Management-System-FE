@@ -3,6 +3,8 @@
 // On tablets and phones it slides in from the left when the menu button is pressed
 // (App.jsx controls this with the "isOpen" prop).
 //
+// Only the pages the signed-in role may open are listed (see navigation.js).
+//
 // Props:
 //   currentPage  - id of the open page
 //   onPageChange - called with a page id (and options) to open a page
@@ -12,11 +14,18 @@
 
 import { ChefHat, X } from 'lucide-react';
 import Logo from './Logo';
-import { PAGES, PAGE_GROUPS } from '../navigation';
+import { PAGES, PAGE_GROUPS, canOpenPage } from '../navigation';
+import { useAuth } from '../auth/AuthContext';
 
 function Sidebar({ currentPage, onPageChange, counts, isOpen, onClose }) {
+  const { can } = useAuth();
+
   const activeOrders = counts ? counts.active : 0;
   const pendingOrders = counts ? counts.pending : 0;
+
+  const visiblePages = PAGES.filter((page) => canOpenPage(page, can));
+  // A group with no visible pages is left out completely
+  const visibleGroups = PAGE_GROUPS.filter((group) => visiblePages.some((page) => page.group === group));
 
   return (
     <aside className={isOpen ? 'sidebar open' : 'sidebar'} id="sidebar">
@@ -28,11 +37,11 @@ function Sidebar({ currentPage, onPageChange, counts, isOpen, onClose }) {
       </div>
 
       <nav className="sidebar-nav" aria-label="Main navigation">
-        {PAGE_GROUPS.map((group) => (
+        {visibleGroups.map((group) => (
           <div key={group} className="nav-group">
             <p className="nav-group-label">{group}</p>
 
-            {PAGES.filter((page) => page.group === group).map((page) => {
+            {visiblePages.filter((page) => page.group === group).map((page) => {
               const Icon = page.icon;
               const isActive = currentPage === page.id;
 
@@ -77,7 +86,7 @@ function Sidebar({ currentPage, onPageChange, counts, isOpen, onClose }) {
           className="btn btn-primary btn-block btn-small"
           onClick={() => onPageChange('orders', { status: 'active' })}
         >
-          Open kitchen queue
+          {can('orders.process') ? 'Open kitchen queue' : 'View kitchen queue'}
         </button>
       </div>
     </aside>

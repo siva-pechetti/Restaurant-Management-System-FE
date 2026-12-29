@@ -486,31 +486,13 @@ a {
 
 .main-content {
   flex: 1;
-  padding: 2px var(--page-pad) 12px;
+  padding: 2px var(--page-pad) 32px;
 }
 
 .page {
   max-width: 1480px;
 }
 
-.app-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 16px;
-  padding: 20px var(--page-pad) 26px;
-  font-size: 12.5px;
-  color: var(--muted);
-}
-
-.app-footer a {
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.app-footer a:hover {
-  text-decoration: underline;
-}
 
 /* ---------- 4. Cards, section headings and grids ---------- */
 
@@ -2855,6 +2837,9 @@ a {
 input[type='text'],
 input[type='number'],
 input[type='url'],
+input[type='password'],
+input[type='tel'],
+input[type='date'],
 select,
 textarea {
   width: 100%;
@@ -2870,6 +2855,9 @@ textarea {
 input[type='text'],
 input[type='number'],
 input[type='url'],
+input[type='password'],
+input[type='tel'],
+input[type='date'],
 select {
   height: 44px;
   padding: 0 14px;
@@ -3390,6 +3378,467 @@ body.modal-open {
   display: none;
 }
 
+/* ---------- 19b. Sign-in, staff and attendance (role-based access) ---------- */
+
+/* Shown for a moment while the app checks who is signed in */
+.app-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--bg);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-hover);
+}
+
+.login-title {
+  margin-top: 26px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.login-text {
+  margin: 6px 0 22px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.login-card .notice {
+  margin: 0 0 16px;
+}
+
+.login-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  border-radius: var(--radius-control);
+  background: var(--red-bg);
+  color: var(--red);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.login-error svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.login-card .btn-block {
+  height: 46px;
+  margin-top: 6px;
+}
+
+.login-demo {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.login-demo-title {
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.login-demo-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Two buttons side by side on the right of a section heading */
+.section-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* A second card directly under another one */
+.card-spaced {
+  margin-top: var(--gap);
+}
+
+/* Small initials badge in the staff and attendance tables */
+.avatar-sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  font-size: 12.5px;
+}
+
+.data-table .row-actions {
+  justify-content: flex-end;
+}
+
+.data-table .btn {
+  white-space: nowrap;
+}
+
+/* A deactivated staff account */
+.data-table tr.is-inactive .dish,
+.data-table tr.is-inactive td.hide-mobile {
+  opacity: 0.55;
+}
+
+/* The price before a change */
+.price-old {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+input:disabled,
+select:disabled {
+  background-color: var(--surface-3);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* ---------- 19c. Inventory and expenses ---------- */
+
+/* Quantity with a small bar showing how full the stock is */
+.stock-level {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 110px;
+}
+
+.stock-track {
+  width: 110px;
+}
+
+.stock-fill.is-ok { background: var(--green-dot); }
+.stock-fill.is-low { background: var(--amber-dot); }
+.stock-fill.is-out { background: var(--red-dot); }
+
+.data-table .change-up {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.data-table .change-down {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.cell-nowrap {
+  white-space: nowrap;
+}
+
+.movement-tag {
+  margin-left: 8px;
+}
+
+/* The type buttons in the Update stock dialog fill the width */
+.segmented-full {
+  display: flex;
+  width: 100%;
+}
+
+.segmented-full .segmented-option {
+  flex: 1;
+}
+
+.movement-help {
+  margin: 8px 0 16px;
+}
+
+.movement-error {
+  margin: -8px 0 14px;
+}
+
+.movement-preview {
+  margin: 0 0 16px;
+}
+
+.movement-payment,
+.movement-note {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+/* Sales, expenses and profit on the dashboard */
+.profit-bill {
+  margin: 0 0 18px;
+}
+
+.bill-total.is-loss dd,
+.bill-total.is-loss dt {
+  color: var(--red);
+}
+
+/* ---------- 19d. Monthly attendance report and payslips ---------- */
+
+.modal-large {
+  max-width: 860px;
+}
+
+/* Previous / month / next */
+.month-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.month-picker select {
+  min-width: 170px;
+}
+
+.month-picker .icon-button {
+  width: 44px;
+  height: 44px;
+}
+
+/* Totals row under the payroll summary */
+.data-table tfoot td {
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.data-table tfoot td:first-child {
+  padding-left: var(--card-pad);
+  border-bottom-left-radius: var(--radius-card);
+}
+
+.data-table tfoot td:last-child {
+  padding-right: var(--card-pad);
+  border-bottom-right-radius: var(--radius-card);
+}
+
+.report-table td {
+  white-space: nowrap;
+}
+
+.report-unpaid {
+  color: var(--red);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* The register: staff down the side, days across the top */
+.register-wrapper {
+  margin-top: 14px;
+  padding: 0 var(--card-pad) 4px;
+  overflow-x: auto;
+}
+
+.register {
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: 12px;
+}
+
+.register-name {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 170px;
+  padding: 4px 14px 4px 0;
+  background: var(--surface);
+  text-align: left;
+  white-space: nowrap;
+}
+
+thead .register-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.register-person {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.register-person:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.register-role {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.register-day {
+  min-width: 30px;
+  padding: 2px 0 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-2);
+}
+
+.register-weekday {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.register-day.is-sunday,
+.register-day.is-sunday .register-weekday {
+  color: var(--accent-text);
+}
+
+.register-day.is-today {
+  background: var(--accent-soft);
+}
+
+.register-slot {
+  padding: 0;
+}
+
+.register-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.register-cell.is-present { background: var(--green-bg); color: var(--green); }
+.register-cell.is-late { background: var(--amber-bg); color: var(--amber); }
+.register-cell.is-half { background: var(--blue-bg); color: var(--blue); }
+.register-cell.is-missing { background: var(--accent-soft); color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--accent-border); }
+.register-cell.is-absent { background: var(--red-bg); color: var(--red); }
+.register-cell.is-blank { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-soft); }
+
+.register-total {
+  min-width: 48px;
+  padding-left: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+thead .register-total {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.register-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 0;
+  padding: 16px var(--card-pad) var(--card-pad);
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.register-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.register-legend .register-cell {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 10.5px;
+}
+
+.report-rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 28px;
+  margin: 0;
+  padding: 16px var(--card-pad) var(--card-pad) calc(var(--card-pad) + 18px);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+/* Payslip dialog */
+.payslip-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 12px;
+  padding: 16px;
+  border-radius: var(--radius-media);
+  background: var(--surface-2);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.payslip-meta .text-muted {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.payslip-notice {
+  margin-top: 12px;
+}
+
+.payslip-heading {
+  margin: 22px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.payslip-pay .bill {
+  margin-top: 4px;
+}
+
+.payslip-days {
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-media);
+}
+
+.payslip-days .data-table th:first-child,
+.payslip-days .data-table td:first-child {
+  padding-left: 16px;
+}
+
+.payslip-days .data-table th:last-child,
+.payslip-days .data-table td:last-child {
+  padding-right: 16px;
+}
+
 /* ---------- 20. Responsive design ---------- */
 
 /* Smaller laptops: narrower order panel */
@@ -3468,6 +3917,19 @@ body.modal-open {
 
 /* Phones */
 @media (max-width: 720px) {
+  .report-rules {
+    grid-template-columns: 1fr;
+  }
+
+  .payslip-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .month-picker select {
+    min-width: 0;
+    flex: 1;
+  }
+
   :root {
     --page-pad: 16px;
     --gap: 14px;
@@ -3650,5 +4112,115 @@ body.modal-open {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- 21. Printing ---------- */
+/* Prints the open page without the sidebar, top bar and buttons.
+   With a dialog open (a payslip), only the dialog is printed. */
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  .sidebar,
+  .sidebar-backdrop,
+  .topbar,
+  .message,
+  .no-print {
+    display: none !important;
+  }
+
+  .main {
+    min-height: 0;
+    margin-left: 0 !important;
+  }
+
+  .main-content {
+    padding: 0 !important;
+  }
+
+  .card,
+  .stat-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+
+  .table-wrapper,
+  .register-wrapper {
+    overflow: visible !important;
+  }
+
+  .data-table td,
+  .data-table th {
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-size: 11px;
+  }
+
+  .data-table .hide-mobile {
+    display: table-cell !important;
+  }
+
+  .avatar-sm {
+    display: none;
+  }
+
+  .register {
+    border-spacing: 2px;
+    font-size: 10px;
+  }
+
+  .register-name {
+    position: static;
+    min-width: 110px;
+  }
+
+  .register-day {
+    min-width: 16px;
+    font-size: 9px;
+  }
+
+  .register-cell {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    font-size: 8.5px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* A dialog is open: print only the dialog */
+  body.modal-open .page > :not(.modal-backdrop),
+  body.modal-open .modal-close,
+  body.modal-open .modal-footer {
+    display: none !important;
+  }
+
+  body.modal-open .modal-backdrop {
+    position: static;
+    display: block;
+    padding: 0;
+    background: none;
+    animation: none;
+  }
+
+  body.modal-open .modal {
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    border-radius: 0;
+    box-shadow: none;
+    animation: none;
+  }
+
+  .payslip-days {
+    border: none;
   }
 }

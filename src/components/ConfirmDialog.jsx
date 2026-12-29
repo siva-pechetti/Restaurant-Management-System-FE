@@ -6,6 +6,7 @@
 //   message      - explanation shown in the dialog
 //   note         - optional extra warning shown in a highlighted box
 //   confirmLabel - text of the red button (default "Delete")
+//   workingLabel - text of the red button while it is working (default "Deleting…")
 //   onConfirm    - called when the user confirms (can be async)
 //   onCancel     - called when the user cancels or closes the dialog
 
@@ -13,7 +14,7 @@ import { useState } from 'react';
 import { TriangleAlert } from 'lucide-react';
 import Modal from './Modal';
 
-function ConfirmDialog({ title, message, note, confirmLabel = 'Delete', onConfirm, onCancel }) {
+function ConfirmDialog({ title, message, note, confirmLabel = 'Delete', workingLabel = 'Deleting…', onConfirm, onCancel }) {
   const [working, setWorking] = useState(false);
 
   async function handleConfirm() {
@@ -39,7 +40,7 @@ function ConfirmDialog({ title, message, note, confirmLabel = 'Delete', onConfir
           Cancel
         </button>
         <button type="button" className="btn btn-danger" onClick={handleConfirm} disabled={working}>
-          {working ? 'Deleting…' : confirmLabel}
+          {working ? workingLabel : confirmLabel}
         </button>
       </div>
     </Modal>

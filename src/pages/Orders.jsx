@@ -14,12 +14,17 @@ import EmptyState from '../components/EmptyState';
 import ErrorState from '../components/ErrorState';
 import SkeletonRows from '../components/SkeletonRows';
 import { ACTIVE_STATUSES, ORDER_STATUS, ORDER_TYPES } from '../utils/orders';
+import { useAuth } from '../auth/AuthContext';
 
 // How many order cards are shown before "Show more"
 const PAGE_SIZE = 24;
 
 // "navOptions" can preselect a status tab ({ status: 'pending' }) or a search ({ search: 'T2' })
 function Orders({ navOptions, onOrdersChanged }) {
+  // Only the cashier moves orders forward. The owner and manager see the same list, view only.
+  const { can } = useAuth();
+  const canProcess = can('orders.process');
+
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -133,6 +138,7 @@ function Orders({ navOptions, onOrdersChanged }) {
             <h2 className="card-title" id="orders-title">Orders</h2>
             <p className="card-subtitle">
               {loading || loadError ? 'All orders from the Point of Sale' : `Showing ${filteredOrders.length} of ${orders.length} orders`}
+              {!canProcess && ' · view only, orders are handled by the cashier'}
             </p>
           </div>
           <button type="button" className="btn btn-secondary btn-small" onClick={loadOrders} disabled={loading}>
@@ -196,6 +202,7 @@ function Orders({ navOptions, onOrdersChanged }) {
                     key={order.id}
                     order={order}
                     busy={busyId === order.id}
+                    canProcess={canProcess}
                     onAdvance={changeOrderStatus}
                     onCancel={setCancellingOrder}
                     onView={setViewingOrder}

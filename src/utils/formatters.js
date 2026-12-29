@@ -69,6 +69,36 @@ export function timeAgo(dateText) {
   return days === 1 ? 'yesterday' : `${days} days ago`;
 }
 
+// Time worked between a check-in and a check-out: "7 h 30 min", "45 min".
+// Without an end time it counts up to now (someone still on shift).
+export function formatDuration(startText, endText) {
+  const end = endText ? new Date(endText).getTime() : Date.now();
+  const minutes = Math.max(0, Math.floor((end - new Date(startText).getTime()) / 60000));
+  const hours = Math.floor(minutes / 60);
+  if (hours === 0) return `${minutes} min`;
+  return `${hours} h ${minutes % 60} min`;
+}
+
+// 2.5, 'kg' -> "2.5 kg"   180, 'pcs' -> "180 pcs"   (at most 2 decimals)
+export function formatQuantity(value, unit) {
+  const amount = Number(value).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  return unit ? `${amount} ${unit}` : amount;
+}
+
+// Today as "2026-12-23" in the browser's time zone (the value a date box expects)
+export function todayInputValue() {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+
+// "2026-12" -> "December 2026"
+export function formatMonth(month) {
+  const [year, monthNumber] = month.split('-').map(Number);
+  return new Date(year, monthNumber - 1, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+}
+
 // 14 -> "2 pm"   0 -> "12 am"
 export function formatHour(hour) {
   const suffix = hour < 12 ? 'am' : 'pm';

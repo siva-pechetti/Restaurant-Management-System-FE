@@ -24,7 +24,8 @@ import SkeletonRows from '../components/SkeletonRows';
 import { formatPrice } from '../utils/formatters';
 import { ORDER_TYPES, TABLE_STATUS, calculateBill } from '../utils/orders';
 
-// "navOptions.tableId" is set when the Tables page opened this page for a table
+// "navOptions.tableId" is set when the Tables page opened this page for a table,
+// "navOptions.search" when the top bar search was used
 function PointOfSale({ navOptions, onOrdersChanged }) {
   const [foodItems, setFoodItems] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -36,7 +37,7 @@ function PointOfSale({ navOptions, onOrdersChanged }) {
 
   // Menu filters
   const [categoryFilter, setCategoryFilter] = useState('all');
-  const [searchText, setSearchText] = useState('');
+  const [searchText, setSearchText] = useState(navOptions.search || '');
 
   // The order being built. Each cart line: { id, name, price, image_url, quantity }
   const [cart, setCart] = useState([]);

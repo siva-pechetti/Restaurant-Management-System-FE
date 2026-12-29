@@ -1,6 +1,7 @@
 // components/Topbar.jsx
 // The bar at the top of every page: the page title and breadcrumb on the left,
-// and on the right a dish search, the new-orders bell and the signed-in user.
+// and on the right a dish search, the new-orders bell, the signed-in user
+// (name and role), a change-password button and a sign-out button.
 //
 // Props:
 //   page         - the open page from navigation.js
@@ -9,20 +10,28 @@
 //   onOpenMenu   - opens the sidebar on tablets and phones
 
 import { useState } from 'react';
-import { Bell, Menu, Search } from 'lucide-react';
+import { Bell, KeyRound, LogOut, Menu, Search } from 'lucide-react';
+import ChangePasswordForm from './ChangePasswordForm';
+import { useAuth } from '../auth/AuthContext';
+import { getInitials } from '../utils/formatters';
 
 function Topbar({ page, pendingCount, onNavigate, onOpenMenu }) {
+  const { user, can, logout } = useAuth();
   const [searchText, setSearchText] = useState('');
+  const [showPasswordForm, setShowPasswordForm] = useState(false);
 
-  // Searching opens the Menu page filtered by the typed text
+  // Searching opens the dish list this role works with, filtered by the typed text:
+  // the Menu page for the owner and manager, the Point of Sale for the cashier
   function handleSearch(event) {
     event.preventDefault();
-    onNavigate('menu', { search: searchText.trim() });
+    onNavigate(can('menu.manage') ? 'menu' : 'pos', { search: searchText.trim() });
     setSearchText('');
   }
 
   return (
     <header className="topbar">
+      {showPasswordForm && <ChangePasswordForm onClose={() => setShowPasswordForm(false)} />}
+
       <button
         type="button"
         className="icon-button topbar-menu-button"
@@ -70,11 +79,31 @@ function Topbar({ page, pendingCount, onNavigate, onOpenMenu }) {
 
         <div className="profile">
           <span className="profile-text">
-            <span className="profile-name">Admin</span>
-            <span className="profile-role">Restaurant manager</span>
+            <span className="profile-name">{user.full_name}</span>
+            <span className="profile-role">{user.role_label}</span>
           </span>
-          <span className="avatar" aria-hidden="true">AD</span>
+          <span className="avatar" aria-hidden="true">{getInitials(user.full_name)}</span>
         </div>
+
+        <button
+          type="button"
+          className="topbar-icon-button"
+          onClick={() => setShowPasswordForm(true)}
+          aria-label="Change your password"
+          title="Change your password"
+        >
+          <KeyRound size={18} strokeWidth={1.8} />
+        </button>
+
+        <button
+          type="button"
+          className="topbar-icon-button"
+          onClick={logout}
+          aria-label="Sign out"
+          title="Sign out"
+        >
+          <LogOut size={18} strokeWidth={1.8} />
+        </button>
       </div>
     </header>
   );
